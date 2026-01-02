@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>I Have Something 🌙</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  width:100vw;
+  height:100vh;
+  overflow:hidden;
+  font-family:'Comic Sans MS', cursive;
+  color:white;
+}
+
+/* ================= INTRO SKY ================= */
+#introSky{
+  position:absolute;
+  inset:0;
+  background:black;
+  z-index:2;
+}
+
+/* STARS */
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  border-radius:50%;
+  animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{from{opacity:.2}to{opacity:1}}
+
+/* FULL MOON */
+.fullMoon{
+  position:absolute;
+  top:60px;
+  right:80px;
+  width:120px;
+  height:120px;
+  background:#f5f3ce;
+  border-radius:50%;
+  box-shadow:0 0 40px rgba(255,255,200,.9);
+}
+
+/* INTRO CONTENT */
+#intro{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:25px;
+}
+
+#intro h1{
+  font-size:48px;
+  animation:float 3s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+
+button{
+  padding:14px 36px;
+  font-size:20px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  background:#c77dff;
+  color:white;
+  box-shadow:0 0 15px rgba(199,125,255,.7);
+  transition:.3s;
+}
+button:hover{transform:scale(1.1)}
+
+/* ================= GARDEN SCENE ================= */
+#garden{
+  position:absolute;
+  inset:0;
+  display:none;
+  background:linear-gradient(#020617,#0b3d2e);
+}
+
+/* CRESCENT MOON */
+.crescent{
+  position:absolute;
+  top:50px;
+  right:70px;
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  box-shadow:-18px 0 0 0 #f5f3ce;
+}
+
+/* GROUND */
+.ground{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:45%;
+  background:linear-gradient(#0b3d2e,#14532d);
+}
+
+/* FLOWERS */
+.flower{
+  position:absolute;
+  bottom:0;
+  animation:sway 4s ease-in-out infinite;
+  transform-origin:bottom;
+}
+@keyframes sway{
+  0%,100%{transform:rotate(0deg)}
+  50%{transform:rotate(4deg)}
+}
+
+.stem{
+  width:5px;
+  height:70px; /* 🔽 DIPENDEKKAN */
+  background:linear-gradient(#2d6a4f,#40916c);
+  border-radius:10px;
+  margin:auto;
+}
+
+.petal{
+  position:absolute;
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  top:-16px;
+  left:-9px;
+}
+.center{
+  position:absolute;
+  width:10px;
+  height:10px;
+  background:#fff3b0;
+  border-radius:50%;
+  top:6px;
+  left:6px;
+}
+
+/* CARD */
+.card{
+  position:absolute;
+  top:16%;
+  left:50%;
+  transform:translateX(-50%);
+  width:360px;
+  padding:30px;
+  text-align:center;
+  background:rgba(255,255,255,.15);
+  backdrop-filter:blur(10px);
+  border-radius:25px;
+  box-shadow:0 0 35px rgba(255,255,255,.3);
+  animation:cardFloat 4s ease-in-out infinite;
+  z-index:5;
+}
+@keyframes cardFloat{
+  0%,100%{transform:translate(-50%,0)}
+  50%{transform:translate(-50%,-12px)}
+}
+
+.cat{
+  font-size:90px;
+  animation:blink 3s infinite;
+}
+@keyframes blink{
+  0%,90%,100%{transform:scaleY(1)}
+  95%{transform:scaleY(.1)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= INTRO SKY ================= -->
+<div id="introSky">
+  <div class="fullMoon"></div>
+  <div id="intro">
+    <h1>I have something ✨</h1>
+    <button onclick="showGarden()">SEE</button>
+  </div>
+</div>
+
+<!-- ================= GARDEN ================= -->
+<div id="garden">
+  <div class="crescent"></div>
+  <div class="ground"></div>
+
+  <div class="card">
+    <div class="cat">🐱</div>
+    <h2>Selamat Tidur, Amell 🤍</h2>
+    <p>
+      Hari ini kamu hebat banget 🌙<br>
+      Sekarang waktunya istirahat 🌸<br>
+      Mimpi indah ✨  <br>
+      Malam ini kamu peluk bantal dlu, kapan" baru aku 💕
+    </p>
+  </div>
+</div>
+
+<script>
+/* STARS */
+for(let i=0;i<300;i++){
+  let s=document.createElement("div");
+  s.className="star";
+  s.style.left=Math.random()*100+"%";
+  s.style.top=Math.random()*100+"%";
+  s.style.animationDelay=Math.random()*2+"s";
+  document.getElementById("introSky").appendChild(s);
+}
+
+/* FLOWERS — LEBIH BANYAK & PENDEK */
+const colors=["#ffb3e6","#c77dff","#ffd166","#ff8fab","#bde0fe","#cdb4db"];
+for(let i=0;i<85;i++){   // 🔼 JUMLAH DITAMBAH
+  let f=document.createElement("div");
+  f.className="flower";
+  f.style.left=Math.random()*100+"%";
+  f.style.animationDelay=Math.random()*3+"s";
+
+  let stem=document.createElement("div");
+  stem.className="stem";
+
+  let petal=document.createElement("div");
+  petal.className="petal";
+  petal.style.background=colors[Math.floor(Math.random()*colors.length)];
+
+  let center=document.createElement("div");
+  center.className="center";
+
+  petal.appendChild(center);
+  stem.appendChild(petal);
+  f.appendChild(stem);
+  document.getElementById("garden").appendChild(f);
+}
+
+function showGarden(){
+  document.getElementById("introSky").style.display="none";
+  document.getElementById("garden").style.display="block";
+}
+</script>
+
+</body>
+</html>
